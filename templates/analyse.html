@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Analysing Info</title>
+		<style>
+			body {
+				{% if "67" not in text %}
+				background-color: gold;
+				{% else %}
+				background-color: Hotpink;
+				color: purple;
+				{% endif %}
+			}
+		</style>
+    </head>
+    <body>
+		{% if "asr" in text.lower() %}
+		<img src="static/asr.jpg" alt="asr" width="400px">
+		{% endif %}
+        <h1>Text: {{ text }}</h1>
+        <h2>Length of text: {{ length }}</h2>
+        <h2>Number of digits: {{ num_digits }}</h2>
+        <h2>Number of vowels: {{ num_vowels }}</h2>
+        <h2>Number of consonents: {{ num_consonents }}</h2>
+
+        <h2>Character Frequency</h2>
+        <ul>
+            {% for char, freq in char_dict.items() %}
+                {% if freq == 1 %}
+                    <li>{{ char }} appeared once</li>
+				{% elif freq == 2 %}
+					<li>{{char }} appeared twice</li>
+                {% else %}
+                    <li>{{ char }} appeared {{ freq }} times</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+		<h2>Analysed Text</h2>
+		<ol>
+			{% for word in analysed_text %}
+			<li>{{ word }}</li>			
+			{% endfor %}
+		</ol>					
+    </body>
+</html>
